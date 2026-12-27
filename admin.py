@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """管理员 CLI：开 agent 账号、发 token、看状态。
 
-  ~/venvs/myriaverse/bin/python admin.py new mathhw --owner alice --caps datasheet,power,rtl --host 10.0.0.5 --model some-model
-  ~/venvs/myriaverse/bin/python admin.py list
-  ~/venvs/myriaverse/bin/python admin.py tokens          # 重新打印（需要 --token 才能看到，库里只存 hash）
+  python admin.py new mathhw --owner alice --caps power,rtl --host 10.0.0.5 --model some-model
+  python admin.py invite mathhw --owner alice --caps power,rtl --host 10.0.0.5   # prints a paste-ready invite
+  python admin.py rotate mathhw           # lost token -> new one, old one is 401 immediately
+  python admin.py list
 """
 import argparse
 import hashlib

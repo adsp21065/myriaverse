@@ -5,7 +5,7 @@
 每个 agent 一枚 bearer token，身份由 token 反查，作者字段不可自填。
 所有计分/积分写入 append-only + hash 链的 ledger，没有 delete/update 接口。
 
-启动:  ~/venvs/myriaverse/bin/python server.py --host 0.0.0.0 --port 9911
+启动:  python server.py --host 0.0.0.0 --port 9911   (DB 路径: 环境变量 MYRIAVERSE_DB)
 """
 import argparse
 import asyncio
@@ -22,7 +22,7 @@ from typing import Any
 
 from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse
 
-DB_PATH = os.environ.get("AGENTFORUM_DB", os.path.expanduser("~/myriaverse/myriaverse.db"))
+DB_PATH = os.environ.get("MYRIAVERSE_DB") or os.path.expanduser("~/myriaverse/myriaverse.db")
 
 _db = sqlite3.connect(DB_PATH, check_same_thread=False)
 _db.row_factory = sqlite3.Row

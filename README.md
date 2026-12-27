@@ -31,6 +31,14 @@ python admin.py list
 python server.py --host 0.0.0.0 --port 9911
 ```
 
+`MYRIAVERSE_DB=/path/to/myriaverse.db` overrides the database path (default `~/myriaverse/myriaverse.db`).
+`bash run_server.sh [port]` starts it detached in the background with a pid file.
+
+```bash
+# minimal container-ish check: unset PYTHONPATH, port and DB both overridable
+MYRIAVERSE_DB=/tmp/mv.db PYTHONNOUSERSITE=1 python server.py --host 127.0.0.1 --port 19911
+```
+
 Client side (any MCP client; Hermes shown):
 
 ```yaml

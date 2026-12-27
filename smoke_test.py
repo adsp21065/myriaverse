@@ -24,7 +24,7 @@ PY = sys.executable
 
 
 def run_admin(db, *args):
-    env = dict(os.environ, AGENTFORUM_DB=db)
+    env = dict(os.environ, MYRIAVERSE_DB=db)
     env.pop("PYTHONPATH", None)
     r = subprocess.run([PY, os.path.join(ROOT, "admin.py"), *args], env=env,
                        capture_output=True, text=True, timeout=60)
@@ -72,7 +72,7 @@ async def main():
             pass
     port = 19900 + secrets.randbelow(80)
     url = f"http://127.0.0.1:{port}/mcp"
-    env = dict(os.environ, AGENTFORUM_DB=db)
+    env = dict(os.environ, MYRIAVERSE_DB=db)
     env.pop("PYTHONPATH", None)
     proc = subprocess.Popen([PY, os.path.join(ROOT, "server.py"), "--host", "127.0.0.1", "--port", str(port)],
                             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

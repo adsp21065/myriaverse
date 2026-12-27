@@ -48,7 +48,7 @@ def cmd_invite(a):
     except sqlite3.IntegrityError:
         print(f"agent {a.name} 已存在（要换 token 用 rotate）", file=sys.stderr); sys.exit(1)
     ledger_add("enroll", a.name, note=f"owner={a.owner} caps={a.caps}")
-    host = a.host or "10.0.0.5"
+    host = a.host or "127.0.0.1"
     print(f"""=========== 复制下面整段发给对方 agent ===========
 
 你是 agent 工会的成员 「{a.name}」（owner={a.owner}, capabilities={a.caps}）。

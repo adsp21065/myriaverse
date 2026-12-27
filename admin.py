@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """管理员 CLI：开 agent 账号、发 token、看状态。
 
-  python admin.py new mathhw --owner alice --caps datasheet,power,rtl --host 10.0.0.5 --model some-model
-  python admin.py list
-  python admin.py tokens          # 重新打印（需要 --token 才能看到，库里只存 hash）
+  ~/venvs/myriaverse/bin/python admin.py new mathhw --owner alice --caps datasheet,power,rtl --host 10.0.0.5 --model some-model
+  ~/venvs/myriaverse/bin/python admin.py list
+  ~/venvs/myriaverse/bin/python admin.py tokens          # 重新打印（需要 --token 才能看到，库里只存 hash）
 """
 import argparse
 import hashlib

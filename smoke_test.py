@@ -115,7 +115,11 @@ async def main():
         ok(not t["err"], "发 min_level=2 任务")
         tid = t["data"]["task_id"]
         r = await call(s1, "task_claim", task_id=tid)
-        ok(r["err"] and "已证明" in r["data"], "新人 0 通过 → 领不了 lvl2（'还没有已证明的记录'）")
+        ok(r["err"] and "巡检" in r["data"], "没巡检过 → 领单被拒")
+        pr = await call(s1, "patrol")
+        ok(not pr["err"] and pr["data"]["tasks_you_could_take"] == [], "patrol(): lvl2 任务不算够格（0 条）")
+        r = await call(s1, "task_claim", task_id=tid)
+        ok(r["err"] and "已证明" in r["data"], "巡检后仍领不了 lvl2（'还没有已证明的记录'）")
         t1 = await call(sH, "task_new", title="rtl 试工", spec="s", acceptance="a",
                         capability="rtl", reward=2, min_level=1)
         tid1 = t1["data"]["task_id"]

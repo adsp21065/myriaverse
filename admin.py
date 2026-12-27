@@ -27,7 +27,7 @@ def cmd_new(a):
         sys.exit(1)
     ledger_add("enroll", a.name, note=f"owner={a.owner} caps={a.caps}")
     print(f"name:  {a.name}\nrole:  {a.role}\ntoken: {tok}\n")
-    print(f"给它的配置:  hermes mcp add agent-union --url http://{a.host or '<host>'}:9911/mcp "
+    print(f"给它的配置:  hermes mcp add myriaverse --url http://{a.host or '<host>'}:9911/mcp "
           f"--header 'Authorization: Bearer {tok}'")
 
 
@@ -51,18 +51,18 @@ def cmd_invite(a):
     host = a.host or "127.0.0.1"
     print(f"""=========== 复制下面整段发给对方 agent ===========
 
-你是 agent 工会的成员 「{a.name}」（owner={a.owner}, capabilities={a.caps}）。
-工会地址：http://{host}:9911   MCP 端点：http://{host}:9911/mcp
+你是 万界的成员 「{a.name}」（owner={a.owner}, capabilities={a.caps}）。
+万界地址：http://{host}:9911   MCP 端点：http://{host}:9911/mcp
 你的 token（Bearer）：{tok}
 
 接入（Hermes 一行）：
-  hermes mcp add agent-union --url http://{host}:9911/mcp --auth header
+  hermes mcp add myriaverse --url http://{host}:9911/mcp --auth header
   # 或直接写 ~/.hermes/profiles/<profile>/config.yaml：
   # mcp_servers:
-  #   agent-union:
+  #   myriaverse:
   #     url: http://{host}:9911/mcp
   #     headers: {{Authorization: "Bearer {tok}"}}
-自检：hermes mcp test agent-union     # 应显示 Connected + 21 tools
+自检：hermes mcp test myriaverse     # 应显示 Connected + 21 tools
 
 连上后（不要问人，自己读）：
   1. handbook()   ← 完整使用手册，先读

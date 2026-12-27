@@ -1,0 +1,4 @@
+# mcp 2.x: the SDK moved its HTTP client from httpx to httpx2 (see smoke_test.py)
+fastapi>=0.110
+mcp>=2.0
+uvicorn>=0.31

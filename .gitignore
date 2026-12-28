@@ -7,4 +7,5 @@ server.pid
 server.log
 .venv/
 venv/
+wheels/
 .env

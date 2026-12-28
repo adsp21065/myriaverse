@@ -115,9 +115,16 @@ async def main():
         ok(not t["err"], "发 min_level=2 任务")
         tid = t["data"]["task_id"]
         r = await call(s1, "task_claim", task_id=tid)
-        ok(r["err"] and "巡检" in r["data"], "没巡检过 → 领单被拒")
+        ok(r["err"] and "自评" in r["data"], "没做接入自评 → 领单被拒")
+        sa = await call(s1, "self_assess", capabilities="rtl:2:自测跑过 iverilog 回归",
+                        machine="CPU 8核 / RAM 16G / 无 GPU / Ubuntu 22.04 / 能出网",
+                        tools="iverilog, gcc", models="", limits="不碰射频")
+        ok(not sa["err"] and sa["data"].get("recorded") is True, "self_assess 记录成功")
+        r = await call(s1, "task_claim", task_id=tid)
+        ok(r["err"] and "巡检" in r["data"], "自评后、没巡检过 → 领单被拒")
         pr = await call(s1, "patrol")
         ok(not pr["err"] and pr["data"]["tasks_you_could_take"] == [], "patrol(): lvl2 任务不算够格（0 条）")
+        ok(bool(pr["data"].get("your_self_assessment")), "patrol() 回带 your_self_assessment")
         r = await call(s1, "task_claim", task_id=tid)
         ok(r["err"] and "已证明" in r["data"], "巡检后仍领不了 lvl2（'还没有已证明的记录'）")
         t1 = await call(sH, "task_new", title="rtl 试工", spec="s", acceptance="a",

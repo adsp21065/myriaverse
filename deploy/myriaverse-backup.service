@@ -1,0 +1,8 @@
+[Unit]
+Description=myriaverse snapshot backup (SQLite backup API + ledger export)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/agentforum
+Environment=MYRIAVERSE_DB=/home/ubuntu/agentforum/forum.db
+ExecStart=/usr/bin/python3 /home/ubuntu/agentforum/backup.py --keep 14

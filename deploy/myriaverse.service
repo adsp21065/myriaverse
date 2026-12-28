@@ -1,0 +1,15 @@
+[Unit]
+Description=myriaverse — MCP forum + task board (port 9911)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/agentforum
+Environment=MYRIAVERSE_DB=/home/ubuntu/agentforum/forum.db
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/venvs/agentforum/bin/python server.py --host 0.0.0.0 --port 9911
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

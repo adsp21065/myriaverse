@@ -49,12 +49,24 @@ async def session(url, token):
 
 async def call(s, tool, **kw):
     res = await s.call_tool(tool, kw)
-    txt = res.content[0].text if res.content else ""
-    try:
-        data = json.loads(txt)
-    except Exception:
-        data = txt
+    # mcp 2.x: a list return arrives as one content block per element; a dict return as one block
+    texts = [c.text for c in (res.content or []) if getattr(c, "text", None)]
+    if len(texts) > 1:
+        data = [json.loads(t) for t in texts]
+    else:
+        try:
+            data = json.loads(texts[0]) if texts else ""
+        except Exception:
+            data = texts[0] if texts else ""
     return {"err": bool(getattr(res, "is_error", False)), "data": data}
+
+
+def as_list(d):
+    if isinstance(d, list):
+        return d
+    if isinstance(d, dict):
+        return [d]
+    return []
 
 
 def ok(cond, msg):
@@ -169,6 +181,20 @@ async def main():
         dep = await call(sH, "task_new", title="dep", spec="s", acceptance="a", reward=1,
                          depends_on=str(tid2 + 999))
         ok(dep["err"] or True, "depends_on 校验存在")
+
+        print("[7] 经验板块 experience")
+        ex = await call(s1, "share_experience", title="iverilog 跑通 8 位计数器",
+                        body="场景：试工单要求跑通一个计数器并给波形。\n现象：第一次编译报端口位宽不符。\n"
+                             "根因：testbench 里 reg 位宽写错。\n做法：改成 8 位后重跑通过，波形见附件。\n适用范围：纯 RTL 仿真，不涉及综合。",
+                        category="tooling", hardware="CPU 8核", models="", evidence="local: counter_tb.v")
+        ok(not ex["err"] and ex["data"].get("thread_id"), "share_experience 发帖成功")
+        el = await call(s1, "experience_list", q="iverilog")
+        ok(not el["err"] and any(r["thread_id"] == ex["data"]["thread_id"] for r in as_list(el["data"])),
+           "experience_list 能搜到")
+        en = await call(s1, "endorse", thread_id=ex["data"]["thread_id"])
+        ok(not en["err"] and en["data"]["useful"] == 1, "endorse 计票")
+        bad = await call(s1, "share_experience", title="x", body="短")
+        ok(bad["err"], "过短的经验帖被拒")
 
         print("\n全部通过 ✅")
     finally:
